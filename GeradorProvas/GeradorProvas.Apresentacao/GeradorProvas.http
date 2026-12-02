@@ -1,0 +1,164 @@
+@base = http://localhost:5111
+
+### ============ RF01 - Cadastrar questões ============
+
+### Questão 1 (SOLID)
+POST {{base}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio afirma que uma classe deve ter um único motivo para mudar?",
+  "alternativas": [
+    { "texto": "Princípio da Responsabilidade Única", "correta": true },
+    { "texto": "Princípio Aberto-Fechado", "correta": false },
+    { "texto": "Princípio da Inversão de Dependência", "correta": false }
+  ]
+}
+
+### Questão 2 (SOLID)
+POST {{base}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Qual princípio diz que módulos de alto nível não devem depender de módulos de baixo nível?",
+  "alternativas": [
+    { "texto": "Princípio de Substituição de Liskov", "correta": false },
+    { "texto": "Princípio da Inversão de Dependência", "correta": true },
+    { "texto": "Princípio da Segregação de Interfaces", "correta": false },
+    { "texto": "Princípio da Responsabilidade Única", "correta": false }
+  ]
+}
+
+### Questão 3 (Design Patterns)
+POST {{base}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Design Patterns",
+  "enunciado": "Qual padrão encapsula algoritmos intercambiáveis?",
+  "alternativas": [
+    { "texto": "Singleton", "correta": false },
+    { "texto": "Strategy", "correta": true }
+  ]
+}
+
+### Questão 4 (Design Patterns)
+POST {{base}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Design Patterns",
+  "enunciado": "Qual padrão garante uma única instância de uma classe?",
+  "alternativas": [
+    { "texto": "Factory Method", "correta": false },
+    { "texto": "Observer", "correta": false },
+    { "texto": "Singleton", "correta": true }
+  ]
+}
+
+### Questão 5 (Encapsulamento)
+POST {{base}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "Encapsulamento",
+  "enunciado": "Por que expor uma lista interna como IReadOnlyList?",
+  "alternativas": [
+    { "texto": "Para melhorar a performance", "correta": false },
+    { "texto": "Para impedir que código externo altere a lista", "correta": true }
+  ]
+}
+
+### RN01 - inválida: duas alternativas corretas -> 400
+POST {{base}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Questão inválida",
+  "alternativas": [
+    { "texto": "A", "correta": true },
+    { "texto": "B", "correta": true }
+  ]
+}
+
+### RN01 - inválida: só uma alternativa -> 400
+POST {{base}}/questoes
+Content-Type: application/json
+
+{
+  "disciplina": "POO II",
+  "conteudo": "SOLID",
+  "enunciado": "Questão inválida",
+  "alternativas": [
+    { "texto": "Única", "correta": true }
+  ]
+}
+
+### ============ RF02 - Consultar questão ============
+
+GET {{base}}/questoes/1
+
+### RN06 - questão inexistente -> 404
+GET {{base}}/questoes/999
+
+### ============ RF03 - Listar questões ============
+
+### Todas da disciplina
+GET {{base}}/questoes?disciplina=POO II
+
+### Filtrando por conteúdo
+GET {{base}}/questoes?disciplina=POO II&conteudo=SOLID
+
+### Disciplina sem questões -> lista vazia
+GET {{base}}/questoes?disciplina=Cálculo
+
+### ============ RF04 - Gerar prova ============
+
+POST {{base}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação A1",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID", "Design Patterns"],
+  "numeroQuestoes": 3
+}
+
+### RN02 - questões insuficientes -> 422
+POST {{base}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação A2",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID", "Design Patterns"],
+  "numeroQuestoes": 10
+}
+
+### Dados inválidos (numeroQuestoes = 0) -> 400
+POST {{base}}/provas
+Content-Type: application/json
+
+{
+  "nome": "Avaliação A3",
+  "disciplina": "POO II",
+  "conteudos": ["SOLID"],
+  "numeroQuestoes": 0
+}
+
+### ============ RF05 - Consultar prova ============
+
+### Mesmas questões e mesma ordem da geração
+GET {{base}}/provas/1
+
+### RN06 - prova inexistente -> 404
+GET {{base}}/provas/999
