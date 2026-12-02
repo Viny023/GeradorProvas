@@ -31,7 +31,7 @@ GeradorProvas.Apresentacao  ──► GeradorProvas.Aplicacao ──► GeradorP
 | Situação | Exceção | Status |
 |---|---|---|
 | Dados inválidos (RN01, campos da prova) | `ArgumentException` (lançada pelo domínio/serviço) | 400 |
-| Campo obrigatório ausente no JSON | validação automática do `[ApiController]` | 400 |
+| Cdotnet run --project GeradorProvas.Apresentacao --launch-profile httpampo obrigatório ausente no JSON | validação automática do `[ApiController]` | 400 |
 | Filtro com menos questões que o pedido (RN02) | `RegraNegocioException` | 422 |
 | Id inexistente (RN06) | `RecursoNaoEncontradoException` | 404 |
 
